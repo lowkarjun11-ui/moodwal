@@ -1,0 +1,21 @@
+{
+  "name": "moodwall-ai",
+  "version": "1.0.0",
+  "description": "Mood-based wallpaper changer for Windows",
+  "main": "main.js",
+  "author": "MoodWall",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win dir",
+    "zip": "powershell -NoProfile -Command \"Rename-Item dist/win-unpacked MoodWallAI -Force; Compress-Archive -Path dist/MoodWallAI -DestinationPath MoodWallAI-Windows.zip -Force\""
+  },
+  "devDependencies": { "electron": "^33.2.0", "electron-builder": "^25.1.8" },
+  "build": {
+    "appId": "com.moodwall.ai",
+    "productName": "MoodWall AI",
+    "files": ["main.js", "preload.js", "index.html", "style.css", "renderer.js", "package.json"],
+    "win": { "target": "dir" },
+    "directories": { "output": "dist" }
+  }
+}
