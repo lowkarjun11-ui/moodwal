@@ -1,0 +1,43 @@
+
+name: Build Windows ZIP
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        working-directory: moodwall
+        run: npm install
+
+      - name: Build MoodWallAI
+        working-directory: moodwall
+        run: npm run dist
+
+      - name: Create Windows ZIP
+        shell: pwsh
+        run: |
+          $app = "moodwall/dist/win-unpacked"
+          if (!(Test-Path "$app/MoodWallAI.exe")) {
+            Get-ChildItem $app
+            throw "MoodWallAI.exe was not found!"
+          }
+          Compress-Archive -Path "$app/*" -DestinationPath "MoodwallAI-Windows.zip" -Force
+
+      - name: Upload Windows ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: MoodWallAI-Windows
+          path: MoodwallAI-Windows.zip
+          if-no-files-found: error
