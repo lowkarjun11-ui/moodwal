@@ -29,7 +29,7 @@ jobs:
         shell: pwsh
         run: |
           $app = "moodwall/dist/win-unpacked"
-          if (!(Test-Path "$app/MoodWallAI.exe")) {
+          if (!(Test-Path "$app/MoodWall AI.exe")) {
             Get-ChildItem $app
             throw "MoodWallAI.exe was not found!"
           }
